@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: 'Comic Sans MS', cursive;
+  color: white;
+  overflow: hidden;
+}
+
+/* Rage Meter - hidden by default */
+#rageContainer {
+  position: fixed;
+  top: 80px; /* moved down a bit */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%; /* smaller width */
+  height: 12px; /* thinner */
+  background: rgba(255,255,255,0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  display: none; /* hidden initially */
+}
+
+#rageBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#4CAF50,#FFC107,#FF5722,#B71C1C);
+  transition: width 0.4s ease;
+}
+
+#rageText {
+  position: fixed;
+  top: 100px; /* slightly below bar */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  opacity: 0.9;
+  display: none; /* hidden initially */
+}
+
+.container { text-align: center; }
+h1 { font-size: 3rem; min-height: 90px; }
+
+img {
+  width: 200px;
+  margin-top: 20px;
+  border-radius: 20px;
+}
+
+.hint { font-size: 1rem; opacity: 0.8; }
+
+.buttons {
+  margin-top: 30px;
+  display: none;
+  gap: 20px;
+  justify-content: center;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+#yesBtn { background:#4CAF50; color:white; }
+#noBtn { background:#f44336; color:white; }
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: floatUp 4s linear;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(-100vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="rageContainer">
+  <div id="rageBar"></div>
+</div>
+<div id="rageText">Mood: Calm 😇</div>
+
+<div class="container">
+  <h1 id="text">Press Enter or Click Anywhere</h1>
+  <div id="visual"></div>
+  <div class="hint">(Tap / Click / Press Enter)</div>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">NO 😏</button>
+  </div>
+</div>
+
+<script>
+const text = document.getElementById('text');
+const visual = document.getElementById('visual');
+const buttons = document.getElementById('buttons');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const rageBar = document.getElementById('rageBar');
+const rageText = document.getElementById('rageText');
+
+let step = 0;
+let rage = 0;
+
+/* Step Flow */
+function nextStep() {
+  visual.innerHTML = '';
+  switch(step) {
+    case 0:
+      text.innerText = 'I love yo....';
+      break;
+    case 1:
+      text.innerText = 'I love';
+      visual.innerHTML =
+        '<img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg">';
+      break;
+    case 2:
+      text.innerText = 'Will you be my.....';
+      break;
+    case 3:
+      text.innerText = 'Will you be my broccoli? 🥦';
+      visual.innerHTML =
+        '<img src="pic.jpg">';
+      break;
+    case 4:
+      text.innerText = 'Okay… now serious 😌';
+      break;
+    case 5:
+      text.innerText = 'Will you be my girlfriend? 💖';
+      buttons.style.display = 'flex';
+      /* Show Rage Meter only at proposal */
+      document.getElementById('rageContainer').style.display = 'block';
+      rageText.style.display = 'block';
+      break;
+    default:
+      return;
+  }
+  step++;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') nextStep();
+});
+document.addEventListener('click', nextStep);
+
+/* NO Button (Fixed Position) */
+noBtn.addEventListener('click', () => {
+  rage += 20;
+  rageBar.style.width = rage + '%';
+
+  if (rage === 20) {
+    text.innerText = 'Are you sure? 😳';
+    rageText.innerText = 'Mood: Slightly annoyed 😐';
+  }
+  else if (rage === 40) {
+    text.innerText = 'Please think again 🥺';
+    rageText.innerText = 'Mood: Annoyed 😒';
+  }
+  else if (rage === 60) {
+    text.innerText = 'This is hurting 💔';
+    rageText.innerText = 'Mood: Angry 😡';
+  }
+  else if (rage === 80) {
+    text.innerText = 'Last chance 😠';
+    rageText.innerText = 'Mood: Furious 🤬';
+  }
+  else {
+    text.innerText = 'Okay… only YES left 😤';
+    rageText.innerText = 'Mood: DONE 🔥';
+    noBtn.style.display = 'none';
+  }
+});
+
+/* YES Button */
+yesBtn.addEventListener('click', () => {
+  text.innerText = 'YAY!!! 💖 I knew it 😍';
+  buttons.style.display = 'none';
+
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerText = '💖';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = Math.random() * 20 + 20 + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }, 300);
+});
+</script>
+
+</body>
+</html>
